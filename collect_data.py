@@ -2,6 +2,7 @@ import numpy as np
 import gymnasium as gym
 import os
 from PIL import Image
+from tqdm import tqdm
 
 env = gym.make("CarRacing-v3")
 os.makedirs("data", exist_ok=True)
@@ -9,7 +10,7 @@ os.makedirs("data", exist_ok=True)
 ITERATIONS = 1000
 STEPS = 1000
 
-for i in range(ITERATIONS):
+for i in tqdm(range(ITERATIONS), desc="Running environements"):
     obs, info = env.reset(seed=i)
     frames, actions = [], []
     for t in range(STEPS):
@@ -23,6 +24,4 @@ for i in range(ITERATIONS):
     np.savez_compressed(f"data/rollout_{i}.npz",
                         obs = np.array(frames, dtype=np.uint8),
                         actions = np.array(actions))
-    if i%50 == 0:
-        print(f"Iterations done : {i}/{ITERATIONS}\n")
 env.close()
