@@ -30,6 +30,4 @@ if __name__ == "__main__":
     print(d[0].shape)
     print(d[0].min(), d[0].max())
 
-
-
-
+    
