@@ -25,7 +25,7 @@ class FramesDataset(Dataset):
         return frame.permute(2,0,1)
 
 
-def make_loaders(data_path = "data", train_frac = 0.95, batch_size = 100, seed = 42):
+def make_loaders(data_path = "data", train_frac = 0.95, batch_size = 100, seed = 42, max_rollouts=None):
     data_dir = pathlib.Path(data_path)
     frames = np.load(data_dir / "frames.npy", mmap_mode="r")
     offsets = np.load(data_dir / "offsets.npy")
@@ -36,7 +36,10 @@ def make_loaders(data_path = "data", train_frac = 0.95, batch_size = 100, seed =
     rollouts = list(range(n_rollouts))
     rng.shuffle(rollouts)
 
-    split = int(n_rollouts*train_frac)
+    if max_rollouts is not None :
+        rollouts = rollouts[:max_rollouts]
+    
+    split = int(len(rollouts)*train_frac)
     train_rollouts = rollouts[:split]
     val_rollouts = rollouts[split:] 
 

@@ -1,7 +1,6 @@
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from tqdm import tqdm
 
 class VAE(nn.Module):
     def __init__(self, latent_dim=32, in_channels=3, channels=(32, 64, 128, 256), image_size=64):
@@ -66,30 +65,3 @@ class VAE(nn.Module):
 
         return recon_loss + kl, recon_loss, kl
 
-
-def train(epochs, model, train_loader, optimizer, device):
-    for epoch in range(epochs) :
-        model.train()
-        running_recon = 0
-        running_kl = 0
-
-        progress_bar = tqdm(train_loader, desc=f"Epoch {epoch + 1}")
-        for batch_idx, batch in enumerate(progress_bar):
-            data = batch.to(device)
-            recon, mu, logvar = model(data)
-            total_loss, recon_loss, kl_loss = model.loss(recon, data, mu, logvar)
-            
-            optimizer.zero_grad()
-            total_loss.backward()
-            optimizer.step()
-            
-            running_recon += recon_loss.item()
-            running_kl += kl_loss.item()
-
-            if batch_idx % 50 == 0:
-                progress_bar.set_postfix(rec=f"{running_recon/(batch_idx + 1):.2f}", kl=f"{running_kl/(batch_idx + 1):.2f}")
-
-
-        print(f"---- EPOCH {epoch + 1} ----")
-        print(f"Recon loss : {running_recon/len(train_loader):.2f}")
-        print(f"KL loss : {running_kl/len(train_loader):.2f}")
