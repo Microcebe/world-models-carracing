@@ -95,7 +95,7 @@ if __name__ == "__main__" :
     args = parser.parse_args()
 
 
-    run_dir = Path(args.run_dir) / f"vae_{time.strftime('%Y-%m-%d_%H_%M')}"
+    run_dir = Path(args.runs_dir) / f"vae_{time.strftime('%Y-%m-%d_%H_%M')}"
     run_dir.mkdir(parents=True, exist_ok=True)
     
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu") 
