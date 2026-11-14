@@ -1,5 +1,6 @@
 data/
 runs/
 checkpoints/
+rollouts.zip
 .venv/
 __pycache__/
