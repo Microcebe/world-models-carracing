@@ -6,6 +6,7 @@ from Models.VAE import VAE
 import dataset
 import csv
 import json
+import argparse
 
 HEADER = (f"{'Epoch':>5} │ {'Train rec':>9} {'KL':>6} {'total':>8} │ "
           f"{'Val rec':>9} {'KL':>6} {'total':>8} │ {'time':>6}")
@@ -88,7 +89,13 @@ def evaluate(model, val_loader, device):
     return running_recon / n, running_kl / n, running_total / n
 
 if __name__ == "__main__" :
-    run_dir = Path("runs/VAE") / f"vae_{time.strftime('%Y-%m-%d_%H_%M')}"
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--runs-dir", default="runs/VAE")
+    args = parser.parse_args()
+
+
+    run_dir = Path(args.run_dir) / f"vae_{time.strftime('%Y-%m-%d_%H_%M')}"
     run_dir.mkdir(parents=True, exist_ok=True)
     
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu") 
