@@ -1,4 +1,4 @@
-# WM_CarRacing
+# World Models on CarRacing
 
 World Models (Ha and Schmidhuber, 2018) on the Gymnasium CarRacing-v3 environment. Work in progress, so far the data pipeline and the VAE.
 
