@@ -1,3 +1,8 @@
 gymnasium[box2d]
+torch
+numpy
+pillow
 tqdm
-cma
+matplotlib
+pandas
+cma  # for the controller (CMA-ES), not used yet
